@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scrolltext – Scrolling Text Generator</title>
+<meta name="description" content="Make scrolling text and download it as a GIF or WebM video. Runs entirely in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+<main>
+  <header>
+    <h1><a href="./">scroll<span>text</span></a></h1>
+    <p class="tagline">Make a scrolling text GIF or video in seconds. Free and private.</p>
+  </header>
+
+  <form id="form" class="tool" aria-label="Scrolling text generator">
+    <div class="stage"><canvas id="preview" role="img" aria-label="Animated preview"></canvas></div>
+
+    <div class="grid">
+      <label class="field"><span>Animation axis</span>
+        <select id="axis">
+          <option value="x">Horizontal</option>
+          <option value="y">Vertical</option>
+        </select>
+      </label>
+      <label class="field"><span>Animation direction</span>
+        <select id="dir">
+          <option value="forward">Forwards</option>
+          <option value="backward">Backwards</option>
+        </select>
+      </label>
+      <label class="field"><span>Animation speed <output id="speedOut"></output></span>
+        <input id="speed" type="range" min="1" max="10" value="3">
+      </label>
+
+      <label class="field full"><span>Text message</span>
+        <textarea id="text" rows="4" maxlength="600">FREE SHIPPING</textarea>
+      </label>
+
+      <div class="field"><label for="font">Font family</label>
+        <select id="font">
+          <option>Arial</option>
+          <option>Arial Black</option>
+          <option>Impact</option>
+          <option>Segoe UI</option>
+          <option>Verdana</option>
+          <option>Trebuchet MS</option>
+          <option>Georgia</option>
+          <option>Times New Roman</option>
+          <option>Courier New</option>
+          <option>Comic Sans MS</option>
+        </select>
+        <label class="upload">Upload font
+          <input id="fontFile" type="file" accept=".ttf,.otf,.woff,.woff2" multiple>
+        </label>
+      </div>
+      <label class="field"><span>Font size <output id="sizeOut"></output></span>
+        <input id="size" type="range" min="10" max="150" value="32">
+      </label>
+      <label class="field"><span>Font colour</span>
+        <input id="color" type="color" value="#ffffff">
+      </label>
+
+      <label class="field"><span>Background width <output id="widthOut"></output></span>
+        <input id="width" type="range" min="100" max="1200" step="10" value="850">
+      </label>
+      <label class="field"><span>Background height <output id="heightOut"></output></span>
+        <input id="height" type="range" min="50" max="800" step="10" value="250">
+      </label>
+      <label class="field"><span>Background colour</span>
+        <input id="bg" type="color" value="#000000">
+      </label>
+    </div>
+
+    <div class="downloads">
+      <button type="button" id="gif" class="primary">Download as GIF</button>
+      <button type="button" id="video" class="primary">Download as video</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </form>
+
+  <section class="notes">
+    <h2>How it works</h2>
+    <ul>
+      <li><strong>Type a message</strong>. Emojis, symbols and several lines all work.</li>
+      <li><strong>Set the motion</strong>: Forwards moves left or up, Backwards moves right or down.</li>
+      <li><strong>Style it</strong> with a built-in font or your own TTF, OTF, WOFF or WOFF2 file, plus size, colours and background size.</li>
+      <li><strong>Download</strong> a looping GIF or a video of at least three seconds. Keep this tab open while a video records.</li>
+      <li>Everything runs in your browser. Your text and fonts never leave your device.</li>
+    </ul>
+  </section>
+
+  <footer>
+    More tools: <a href="https://nexocore-creative.github.io/capmytxt/">capmytxt</a> · <a href="https://nexocore-creative.github.io/split-image/">split image</a>
+  </footer>
+</main>
+
+<script src="gif.js?v=1"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>
